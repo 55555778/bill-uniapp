@@ -1,0 +1,166 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^wd-(.*)": "wot-design-uni/components/wd-$1/wd-$1.vue"
+    }
+  },
+  "pages": [
+    //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    // {
+    //   "path": "pages/home/index",
+    //   "style": {
+    //     "navigationBarTitleText": "你想使啥？"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/home/home",
+    //   "style": {
+    //     "navigationBarTitleText": "分类",
+    //     "navigationBarBackgroundColor": "#e4efe9"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/search/search",
+    //   "style": {
+    //     "navigationBarTitleText": "查找",
+    //     "navigationBarBackgroundColor": "#accbee"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/person/person",
+    //   "style": {
+    //     "navigationBarTitleText": "用户",
+    //     "navigationBarBackgroundColor": "#ace0f9"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/home/components/detail",
+    //   "style": {
+    //     "navigationBarTitleText": "详情"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/person/components/detail",
+    //   "style": {
+    //     "navigationBarTitleText": "详情"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/person/components/size",
+    //   "style": {
+    //     "navigationBarTitleText": "存储空间"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/person/components/tags",
+    //   "style": {
+    //     "navigationBarTitleText": "标签管理"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/person/components/group",
+    //   "style": {
+    //     "navigationBarTitleText": "成员管理"
+    //   }
+    // },
+    // {
+    //   "path": "pages/category/list/list",
+    //   "style": {
+    //     "navigationBarTitleText": "列表"
+    //   }
+    // },
+    // {
+    //   "path": "pages/wish/wish",
+    //   "style": {
+    //     "navigationBarTitleText": "wish"
+    //   }
+    // },
+    // {
+    //   "path": "pages/transparent/index",
+    //   "style": {
+    //     "navigationBarTitleText": "点餐"
+    //   }
+    // },
+    // {
+    //   "path": "pages/transparent/order",
+    //   "style": {
+    //     "navigationBarTitleText": "订单"
+    //   }
+    // },
+    // {
+    //   "path": "pages/transparent/self",
+    //   "style": {
+    //     "navigationBarTitleText": "我的"
+    //   }
+    // },
+    // {
+    //   "path": "pages/transparent/detail",
+    //   "style": {
+    //     "navigationBarTitleText": "详情"
+    //   }
+    // },
+
+    {
+      "path": "pages/bills/bills",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/bills/list",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/bills/user",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "custom": true,
+    "selectedColor": "#27ba9b",
+    "backgroundColor": "#000",
+    "borderStyle": "white",
+    "list": [
+      {
+        "text": "明细",
+        "pagePath": "pages/bills/list",
+        "iconPath": "./static/book.png",
+        "selectedIconPath": "./static/clothing.png"
+      },
+      {
+        "text": "账单",
+        "pagePath": "pages/bills/bills",
+        "iconPath": "./static/book.png",
+        "selectedIconPath": "./static/clothing.png"
+      },
+      {
+        "text": "我的",
+        "pagePath": "pages/bills/user",
+        "iconPath": "./static/book.png",
+        "selectedIconPath": "./static/clothing.png"
+      }
+    ]
+  }
+}
