@@ -18,11 +18,11 @@
       </div>
       <div class="income flex-col items-start">
         <div class="title mb-10rpx">收入</div>
-        <div class="money text-[16px] text-[#f54b2d]">0.00</div>
+        <div class="money text-[16px] text-[#f54b2d]">{{ ListData.monthIncomeTotal }}</div>
       </div>
       <div class="Expend flex-col items-start">
         <div class="title mb-10rpx">支出</div>
-        <div class="money text-[16px] text-[#007a8e]">0.00</div>
+        <div class="money text-[16px] text-[#007a8e]">{{ ListData.monthExpenseTotal }}</div>
       </div>
     </div>
     <scroll-view class="flex-1" scroll-y>
@@ -74,13 +74,15 @@ import { getSafeBottom, getStatusBarHeight } from '@/utils/safeArea'
 import { useRequest } from 'alova/client'
 import dayjs from 'dayjs'
 import { storeToRefs } from 'pinia'
-import { ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 const { showCreate, activeCategory, disableOpen, activeStatus, activeTab } = storeToRefs(useBillsStore())
 
 import { onShow } from '@dcloudio/uni-app'
 import CreateFlow from './compoments/createFlow.vue'
 import TabBar from './compoments/tabbar.vue'
 onShow(async () => {
+  console.log('👊 onShow 触发')
+
   activeTab.value = 0
   safe.value = await getSafeBottom()
   topHeight.value = await getStatusBarHeight()
@@ -94,19 +96,28 @@ onShow(async () => {
     time: selectDate.value,
   })
 })
+
 const addFlow = ref(false)
 const { userInfos, currentGroup } = storeToRefs(useUserStore())
 const safe = ref({ bottom: 0, top: 0 })
 const TabBarShow = ref(true)
 const topHeight = ref(20)
 const selectDate = ref()
-const handleConfirm = () => {
-  TabBarShow.value = true
-}
 
 const { data: ListData, send: listSend } = useRequest(Api.billList, { immediate: false }).onSuccess(() => {
   console.log('👊 ~ ListData:', ListData.value)
 })
+const handleConfirm = () => {
+  TabBarShow.value = true
+  selectDate.value = selectDate.value
+  listSend({
+    page: 1,
+    size: 10,
+    group: currentGroup.value!._id,
+    time: selectDate.value,
+  })
+}
+
 watch(
   () => showCreate.value,
   (value) => {
@@ -138,6 +149,10 @@ const getIcon = (value: string) =>
     装修费用: 'zhuangxiu',
     金融保险: 'baoxian',
   }[value] ?? 'watermelon')
+
+onMounted(() => {
+  console.log('👊 ~ onMounted ~ ListData: 请求数据')
+})
 </script>
 <style scoped lang="less">
 :deep(.wd-calendar__field) {

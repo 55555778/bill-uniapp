@@ -2,7 +2,7 @@
   <div>
     <wd-action-sheet v-model="showCreate" @close="close" custom-class="h-80%!">
       <view>
-        <wd-tabs v-model="activeStatus" @change="hanleChangeTab">
+        <wd-tabs v-model="activeStatus" @change="hanleChangeTab" :lineWidth="30" :lineHeight="5" :autoLineWidth="false">
           <block v-for="item in typeArr" :key="item">
             <wd-tab :title="item" :name="item">
               <div>
@@ -80,6 +80,7 @@ import { useBillsStore } from '@/store/useBills'
 import { useUserStore } from '@/store/useUser'
 import { Api } from '@/utils/api'
 import { useRequest } from 'alova/client'
+import dayjs from 'dayjs'
 import { storeToRefs } from 'pinia'
 import { ref, watch } from 'vue'
 import { useToast } from 'wot-design-uni'
@@ -88,6 +89,7 @@ const toast = useToast()
 const typeArr = ['支出', '收入']
 
 const { showCreate, disableOpen, activeTime, activeStatus, activeCategory } = storeToRefs(useBillsStore())
+activeTime.value = dayjs().valueOf()
 const { userInfos, currentGroup } = storeToRefs(useUserStore())
 const close = () => {}
 // const tab = ref('收入')

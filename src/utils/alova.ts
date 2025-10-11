@@ -2,6 +2,8 @@ import AdapterUniapp from '@alova/adapter-uniapp'
 import { createAlova } from 'alova'
 export const alovaInst = createAlova({
   baseURL: 'https://living-bills.online/api',
+  // baseURL: 'http://127.0.0.1:8699/api',
+  // baseURL: 'http://175.24.190.138/api',
 
   ...AdapterUniapp(),
   cacheFor: null,
