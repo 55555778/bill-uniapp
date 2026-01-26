@@ -25,34 +25,35 @@
         <div class="money text-[16px] text-[#007a8e]">{{ ListData.monthExpenseTotal }}</div>
       </div>
     </div>
-    <scroll-view class="flex-1" scroll-y>
-      <div
-        v-for="(item, index) in ListData?.list"
-        :key="index"
-        :class="[item.type === 'date' ? 'h-[50rpx] border-b-[2rpx] border-gray-500 border-b-solid' : 'h-[100rpx]']">
-        <div v-if="item.type === 'date'" class="fle f-c-c px-20rpx text-[14px] text-[#969696] h-50rpx">
+    <scroll-view class="flex-1 bg-gray-50 min-h-0 overflow-hidden" scroll-y>
+      <div v-for="(item, index) in ListData?.list" :key="index" class="mb-2">
+        <div v-if="item.type === 'date'" class="flex items-center justify-between px-4 py-2 text-sm text-gray-500 bg-gray-100">
           <div class="time">{{ item.dateStr }}</div>
-          <div class="expend ml-auto mr-20rpx">收入：{{ item.incomeTotal }}</div>
-          <div class="inconme">支出:{{ item.expenseTotal }}</div>
-        </div>
-        <div v-else class="flex items-center pl-20rpx h-100rpx">
-          <div class="Icon f-c-c w-80rpx h-100rpx">
-            <IconDiv :name="getIcon(item.category.parent)" />
+          <div class="flex">
+            <div class="expend mr-4">收入：{{ item.incomeTotal }}</div>
+            <div class="inconme">支出:{{ item.expenseTotal }}</div>
           </div>
-          <div
-            class="flex w-full items-center justify-between h-100rpx pr-20rpx"
-            :class="
-              ListData?.list.length - 1 > index && ListData?.list[index + 1]?.type !== 'date' ? ' border-b-2rpx border-b-solid border-gray-500' : ''
-            ">
-            <div class="title mr-auto">{{ item.category.name }}</div>
-            <div class="money" :style="{ color: item.type !== '支出' ? '#f54b2d' : '#007a8e' }">
-              {{ item.type === '支出' ? '-' : '+' }}{{ item.money }}
+        </div>
+
+        <div v-else class="mx-2 mt-2 bg-white rounded-lg shadow-sm overflow-hidden">
+          <div class="flex items-center py-3 px-3">
+            <div class="Icon f-c-c w-80rpx mr-2 flex-shrink-0">
+              <IconDiv :name="getIcon(item.category.parent)" />
+            </div>
+            <div class="flex w-full items-center justify-between">
+              <div class="title mr-auto text-[15px]">{{ item.category.name }}</div>
+              <div class="money font-medium text-[15px]" :style="{ color: item.type !== '支出' ? '#f54b2d' : '#007a8e' }">
+                {{ item.type === '支出' ? '-' : '+' }}{{ item.money }}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div v-if="ListData?.list.length === 0" class="f-c-c h-full">暂无内容</div>
+      <div v-if="ListData?.list.length === 0" class="f-c-c text-gray-400 h-full flex-col">
+        <wd-icon name="list" size="40px"></wd-icon>
+        <p>暂无内容</p>
+      </div>
 
       <wd-fab v-model:active="showCreate" :disabled="disableOpen" :z-index="100" :draggable="true" type="primary" position="right-center"></wd-fab>
     </scroll-view>
@@ -148,7 +149,7 @@ const getIcon = (value: string) =>
     其他杂项: 'zawu',
     装修费用: 'zhuangxiu',
     金融保险: 'baoxian',
-  }[value] ?? 'watermelon')
+  })[value] ?? 'watermelon'
 
 onMounted(() => {
   console.log('👊 ~ onMounted ~ ListData: 请求数据')
