@@ -1,13 +1,17 @@
 <template>
   <div>
-    <wd-action-sheet v-model="showCreate" @close="close" custom-class="h-80%!">
-      <view>
-        <wd-tabs v-model="activeStatus" @change="hanleChangeTab" :lineWidth="30" :lineHeight="5" :autoLineWidth="false">
+    <wd-action-sheet v-model="showCreate" custom-class="h-50%! relative" close-on-click-modal="false">
+      <view class="w-full h-full flex flex-col">
+        <wd-icon name="close" size="16px" @click="showCreate = false" custom-class=" absolute top-20rpx right-20rpx  z-99999"></wd-icon>
+
+        <wd-tabs v-model="activeStatus" custom-class="tabs-custom" @change="hanleChangeTab" :lineWidth="30" :lineHeight="5" :autoLineWidth="false">
           <block v-for="item in typeArr" :key="item">
-            <wd-tab :title="item" :name="item">
+            <wd-tab :title="item" :name="item" class="text-20px">
               <div>
                 <!-- 外层改成flex垂直布局 -->
-                <div class="showNumber h-120rpx flex items-center text-[56rpx]" :style="{ color: activeStatus !== '支出' ? '#f54b2d' : '#007a8e' }">
+                <div
+                  class="showNumber h-120rpx flex pl-20rpx items-center text-[56rpx]"
+                  :style="{ color: activeStatus !== '支出' ? '#f54b2d' : '#007a8e' }">
                   <span>金额：</span>{{ inputValue === '' ? '0.00' : inputValue }}
                 </div>
                 <div class="remark p-4rpx bg-#f5f5f5">
@@ -32,7 +36,7 @@
                 </div>
 
                 <!-- 滚动区域 -->
-                <scroll-view scroll-y style="height: 600rpx">
+                <scroll-view scroll-y style="height: 500rpx">
                   <div class="grid grid-cols-5 gap-16rpx">
                     <div
                       v-for="item in category"
@@ -212,7 +216,7 @@ const getIcon = (value: string) =>
     职业收入: 'zhiye',
     人情收入: 'lijin',
     其他收入: 'qita',
-  }[value] ?? 'watermelon')
+  })[value] ?? 'watermelon'
 const { data: category, send: getCategorySend } = useRequest(Api.getCategory, { immediate: false })
 watch(
   () => showCreate.value,
@@ -274,4 +278,12 @@ const complateBill = () => {
   })
 }
 </script>
-<style scoped></style>
+<style>
+:deep(.tabs-custom) {
+  /* 只需要这一行，不需要 !important，也不需要写具体的 class 名 */
+  --wot-tabs-nav-fs: 20px;
+
+  /* 如果你想顺便改一下选中态的粗细或颜色，也可以查阅文档找对应变量，例如： */
+  /* --wot-tabs-nav-active-color: #0083ff; */
+}
+</style>

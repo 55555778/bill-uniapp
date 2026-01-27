@@ -16,7 +16,7 @@
         </div>
       </div>
     </div>
-    <wd-table :data="dataList.months">
+    <wd-table :data="dataList.months.reverse()" stripe border :style="{ width: '100%' }">
       <wd-table-col align="center" prop="month" width="67" label="月份"></wd-table-col>
       <wd-table-col align="center" prop="income" label="月收入" width="90"></wd-table-col>
       <wd-table-col align="center" prop="expense" label="月支出" width="90"></wd-table-col>

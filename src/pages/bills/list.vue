@@ -18,11 +18,11 @@
       </div>
       <div class="income flex-col items-start">
         <div class="title mb-10rpx">收入</div>
-        <div class="money text-[16px] text-[#f54b2d]">{{ ListData.monthIncomeTotal }}</div>
+        <div class="money text-[16px] text-[#f54b2d]">{{ ListData?.monthIncomeTotal || 0 }}</div>
       </div>
       <div class="Expend flex-col items-start">
         <div class="title mb-10rpx">支出</div>
-        <div class="money text-[16px] text-[#007a8e]">{{ ListData.monthExpenseTotal }}</div>
+        <div class="money text-[16px] text-[#007a8e]">{{ ListData?.monthExpenseTotal || 0 }}</div>
       </div>
     </div>
     <scroll-view class="flex-1 bg-gray-50 min-h-0 overflow-hidden" scroll-y>
@@ -34,20 +34,28 @@
             <div class="inconme">支出:{{ item.expenseTotal }}</div>
           </div>
         </div>
-
-        <div v-else class="mx-2 mt-2 bg-white rounded-lg shadow-sm overflow-hidden">
-          <div class="flex items-center py-3 px-3">
-            <div class="Icon f-c-c w-80rpx mr-2 flex-shrink-0">
-              <IconDiv :name="getIcon(item.category.parent)" />
-            </div>
-            <div class="flex w-full items-center justify-between">
-              <div class="title mr-auto text-[15px]">{{ item.category.name }}</div>
-              <div class="money font-medium text-[15px]" :style="{ color: item.type !== '支出' ? '#f54b2d' : '#007a8e' }">
-                {{ item.type === '支出' ? '-' : '+' }}{{ item.money }}
+        <wd-swipe-action v-else>
+          <div class="mx-2 mt-2 bg-white rounded-lg shadow-sm overflow-hidden">
+            <div class="flex items-center py-3 px-3">
+              <div class="Icon f-c-c w-80rpx mr-2 flex-shrink-0">
+                <IconDiv :name="getIcon(item.category.parent)" />
+              </div>
+              <div class="flex w-full items-center justify-between">
+                <div class="title mr-auto text-[15px]">{{ item.category.name }}</div>
+                <div class="money font-medium text-[15px]" :style="{ color: item.type !== '支出' ? '#f54b2d' : '#007a8e' }">
+                  {{ item.type === '支出' ? '-' : '+' }}{{ item.money }}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+          <template #right>
+            <view class="action flex h-full">
+              <view class="flex h-full items-center justify-center w-160rpx color-white" style="background: #e2231a" @click="handleAction(item)"
+                >删除</view
+              >
+            </view>
+          </template>
+        </wd-swipe-action>
       </div>
 
       <div v-if="ListData?.list.length === 0" class="f-c-c text-gray-400 h-full flex-col">
@@ -81,6 +89,7 @@ const { showCreate, activeCategory, disableOpen, activeStatus, activeTab } = sto
 import { onShow } from '@dcloudio/uni-app'
 import CreateFlow from './compoments/createFlow.vue'
 import TabBar from './compoments/tabbar.vue'
+import type { ListItemData } from '@/utils'
 onShow(async () => {
   console.log('👊 onShow 触发')
 
@@ -92,7 +101,7 @@ onShow(async () => {
 
   listSend({
     page: 1,
-    size: 10,
+    size: 9999,
     group: currentGroup.value!._id,
     time: selectDate.value,
   })
@@ -108,12 +117,21 @@ const selectDate = ref()
 const { data: ListData, send: listSend } = useRequest(Api.billList, { immediate: false }).onSuccess(() => {
   console.log('👊 ~ ListData:', ListData.value)
 })
+
+const { send: deleteSend } = useRequest(Api.delete, { immediate: false }).onSuccess(() => {
+  listSend({
+    page: 1,
+    size: 9999,
+    group: currentGroup.value!._id,
+    time: selectDate.value,
+  })
+})
 const handleConfirm = () => {
   TabBarShow.value = true
   selectDate.value = selectDate.value
   listSend({
     page: 1,
-    size: 10,
+    size: 9999,
     group: currentGroup.value!._id,
     time: selectDate.value,
   })
@@ -126,7 +144,7 @@ watch(
       activeCategory.value = null
       listSend({
         page: 1,
-        size: 10,
+        size: 9999,
         group: currentGroup.value!._id,
         time: selectDate.value,
       })
@@ -154,8 +172,25 @@ const getIcon = (value: string) =>
 onMounted(() => {
   console.log('👊 ~ onMounted ~ ListData: 请求数据')
 })
+
+const handleAction = (item: ListItemData) => {
+  console.log('👊 ~ handleAction ~ item:', item)
+  uni.showModal({
+    title: '提示',
+    content: '确定删除该条记录吗？',
+    success: (res) => {
+      if (res.confirm) {
+        console.log('用户点击确定')
+
+        deleteSend({ ids: [item._id!], user: userInfos.value!.user._id })
+      } else if (res.cancel) {
+        console.log('用户点击取消')
+      }
+    },
+  })
+}
 </script>
-<style scoped lang="less">
+<style scoped lang="scss">
 :deep(.wd-calendar__field) {
   height: 40rpx;
   .wd-button {

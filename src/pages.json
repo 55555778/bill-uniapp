@@ -119,7 +119,8 @@
       "path": "pages/bills/list",
       "style": {
         "navigationBarTitleText": "",
-        "navigationStyle": "custom"
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": false
       }
     },
     {

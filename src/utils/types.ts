@@ -35,6 +35,7 @@ export type ListItemData = {
   incomeTotal: number
   expenseTotal: number
   dateStr: string
+  _id?: string
 }
 
 export type BillList = {

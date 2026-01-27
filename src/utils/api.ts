@@ -17,11 +17,6 @@ export const Api = {
     return alovaInst.Post<{ result: CreateItem[] }>('/detail/list', data)
   },
 
-  //   删除
-  delete(data: { id: string }) {
-    return alovaInst.Delete('/detail/delete', data)
-  },
-
   //   编辑
   edit(data: CreateItem) {
     return alovaInst.Post('/detail/edit', data)
@@ -74,5 +69,10 @@ export const Api = {
 
   switchGroup(data: { _id: string; user: string }) {
     return alovaInst.Post<UserRes>('/group/switch', data)
+  },
+
+  //   删除
+  delete(data: { ids: string[]; user: string }) {
+    return alovaInst.Post('/list/delete', data)
   },
 }
