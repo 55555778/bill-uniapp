@@ -28,6 +28,7 @@ export type Res = {
 export type ListItemData = {
   group: string
   money: number
+  remark: string
   time: number
   type: string
   account: { _id: string; name: string }

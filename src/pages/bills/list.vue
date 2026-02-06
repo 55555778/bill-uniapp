@@ -41,7 +41,8 @@
                 <IconDiv :name="getIcon(item.category.parent)" />
               </div>
               <div class="flex w-full items-center justify-between">
-                <div class="title mr-auto text-[15px]">{{ item.category.name }}</div>
+                <div class="title text-[15px]">{{ item.category.name }}</div>
+                <div class="text-[12px] f-c-c color-[#D2691E]">{{ item.remark }}</div>
                 <div class="money font-medium text-[15px]" :style="{ color: item.type !== '支出' ? '#f54b2d' : '#007a8e' }">
                   {{ item.type === '支出' ? '-' : '+' }}{{ item.money }}
                 </div>
