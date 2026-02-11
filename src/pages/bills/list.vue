@@ -18,11 +18,11 @@
       </div>
       <div class="income flex-col items-start">
         <div class="title mb-10rpx">收入</div>
-        <div class="money text-[16px] text-[#f54b2d]">{{ ListData?.monthIncomeTotal || 0 }}</div>
+        <div class="money text-[16px] text-[#f54b2d]">{{ ListData?.monthIncomeTotal?.toFixed(2) || 0 }}</div>
       </div>
       <div class="Expend flex-col items-start">
         <div class="title mb-10rpx">支出</div>
-        <div class="money text-[16px] text-[#007a8e]">{{ ListData?.monthExpenseTotal || 0 }}</div>
+        <div class="money text-[16px] text-[#007a8e]">{{ ListData?.monthExpenseTotal?.toFixed(2) || 0 }}</div>
       </div>
     </div>
     <scroll-view class="flex-1 bg-gray-50 min-h-0 overflow-hidden" scroll-y>
@@ -30,8 +30,8 @@
         <div v-if="item.type === 'date'" class="flex items-center justify-between px-4 py-2 text-sm text-gray-500 bg-gray-100">
           <div class="time">{{ item.dateStr }}</div>
           <div class="flex">
-            <div class="expend mr-4">收入：{{ item.incomeTotal }}</div>
-            <div class="inconme">支出:{{ item.expenseTotal }}</div>
+            <div class="expend mr-4">收入：{{ item.incomeTotal?.toFixed(2) || 0 }}</div>
+            <div class="inconme">支出:{{ item.expenseTotal?.toFixed(2) || 0 }}</div>
           </div>
         </div>
         <wd-swipe-action v-else>
@@ -44,7 +44,7 @@
                 <div class="title text-[15px]">{{ item.category.name }}</div>
                 <div class="text-[12px] f-c-c color-[#D2691E]">{{ item.remark }}</div>
                 <div class="money font-medium text-[15px]" :style="{ color: item.type !== '支出' ? '#f54b2d' : '#007a8e' }">
-                  {{ item.type === '支出' ? '-' : '+' }}{{ item.money }}
+                  {{ item.type === '支出' ? '-' : '+' }}{{ item.money.toFixed(2) }}
                 </div>
               </div>
             </div>

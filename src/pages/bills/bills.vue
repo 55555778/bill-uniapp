@@ -6,21 +6,33 @@
         <p class="text-12px">结余</p>
         <wd-datetime-picker size="small" @confirm="handleChange" type="year" v-model="selectDate" />
       </div>
-      <div class="text-32px font-medium">{{ dataList.total.balance.toFixed(2) }}</div>
+      <div class="text-32px font-medium">{{ dataList.total.balance.toFixed(2) || '0.00' }}</div>
       <div class="detail f-c-c justify-start mt-50rpx gap-100rpx">
         <div class="income text-14px">
-          收入 <span class="text-16px! font-medium">{{ dataList.total.income.toFixed(2) }}</span>
+          收入 <span class="text-16px! font-medium">{{ dataList.total.income.toFixed(2) || '0.00' }}</span>
         </div>
         <div class="income text-14px">
-          支出 <span class="text-16px! font-medium">{{ dataList.total.expense.toFixed(2) }}</span>
+          支出 <span class="text-16px! font-medium">{{ dataList.total.expense.toFixed(2) || '0.00' }}</span>
         </div>
       </div>
     </div>
     <wd-table :data="dataList.months.reverse()" stripe :style="{ width: '100%' }">
       <wd-table-col align="center" prop="month" width="67" label="月份"></wd-table-col>
-      <wd-table-col align="center" prop="income" label="月收入" width="90"></wd-table-col>
-      <wd-table-col align="center" prop="expense" label="月支出" width="90"></wd-table-col>
-      <wd-table-col align="center" prop="balance" label="月结余" width="90"></wd-table-col>
+      <wd-table-col align="center" prop="income" label="月收入" width="90">
+        <template #value="{ row }">
+          {{ row.income.toFixed(2) }}
+        </template>
+      </wd-table-col>
+      <wd-table-col align="center" prop="expense" label="月支出" width="90">
+        <template #value="{ row }">
+          {{ row.expense.toFixed(2) }}
+        </template>
+      </wd-table-col>
+      <wd-table-col align="center" prop="balance" label="月结余" width="90">
+        <template #value="{ row }">
+          {{ row.balance.toFixed(2) }}
+        </template>
+      </wd-table-col>
     </wd-table>
     <div class="h-160rpx flex-shrink-0">
       <TabBar class="h-100rpx" />
