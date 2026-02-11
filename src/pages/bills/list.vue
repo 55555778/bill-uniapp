@@ -1,79 +1,83 @@
 <template>
-  <div class="list h-100vh flex flex-col w-full bg-#fff box-border overflow-hidden" :style="{ paddingTop: topHeight + 44 + 'px' }">
-    <customTitle backgroundColor="#FFFACD" title="明细列表" />
-    <div class="select flex h-100rpx text-[12px] justify-around bg-#FFFACD">
-      <div class="curYear flex-col items-start">
-        <div class="title mb-10rpx">{{ dayjs(selectDate).year() }}年</div>
-        <div class="Mounth max-h-40rpx">
-          <wd-calendar
-            type="month"
-            v-model="selectDate"
-            @confirm="handleConfirm"
-            @open="TabBarShow = false"
-            @cancel="TabBarShow = true"
-            custom-class="max-h-40rpx">
-            <wd-button type="text">{{ dayjs(selectDate).month() + 1 }}月 <wd-icon name="arrow-down" size="12px"></wd-icon></wd-button>
+  <div class="list h-100vh flex flex-col w-full bg-[#FCFBF6] box-border overflow-hidden" :style="{ paddingTop: topHeight + 44 + 'px' }">
+    <customTitle backgroundColor="#FFFACD" title="✨ 记账小本本" />
+
+    <div class="select mx-4 mt-2 mb-4 p-4 rounded-3xl flex justify-around bg-white shadow-sm border-2 border-[#FFFACD]">
+      <div class="curYear flex flex-col items-center">
+        <div class="title text-gray-400 text-[11px] mb-1">{{ dayjs(selectDate).year() }}年</div>
+        <div class="Mounth">
+          <wd-calendar type="month" v-model="selectDate" @confirm="handleConfirm" custom-class="cute-calendar">
+            <div class="flex items-center text-[18px] font-bold text-[#5C4033]">
+              {{ dayjs(selectDate).month() + 1 }}月
+              <wd-icon name="arrow-down" size="14px" class="ml-1"></wd-icon>
+            </div>
           </wd-calendar>
         </div>
       </div>
-      <div class="income flex-col items-start">
-        <div class="title mb-10rpx">收入</div>
-        <div class="money text-[16px] text-[#f54b2d]">{{ ListData?.monthIncomeTotal?.toFixed(2) || 0 }}</div>
+
+      <div class="w-[1px] h-8 bg-gray-100 self-center"></div>
+
+      <div class="income flex flex-col items-center">
+        <div class="title text-gray-400 text-[11px] mb-1">收入</div>
+        <div class="money text-[16px] font-bold text-[#7FB069]">+{{ ListData?.monthIncomeTotal?.toFixed(2) || 0 }}</div>
       </div>
-      <div class="Expend flex-col items-start">
-        <div class="title mb-10rpx">支出</div>
-        <div class="money text-[16px] text-[#007a8e]">{{ ListData?.monthExpenseTotal?.toFixed(2) || 0 }}</div>
+      <div class="Expend flex flex-col items-center">
+        <div class="title text-gray-400 text-[11px] mb-1">支出</div>
+        <div class="money text-[16px] font-bold text-[#FF8C69]">-{{ ListData?.monthExpenseTotal?.toFixed(2) || 0 }}</div>
       </div>
     </div>
-    <scroll-view class="flex-1 bg-gray-50 min-h-0 overflow-hidden" scroll-y>
-      <div v-for="(item, index) in ListData?.list" :key="index" class="mb-2">
-        <div v-if="item.type === 'date'" class="flex items-center justify-between px-4 py-2 text-sm text-gray-500 bg-gray-100">
-          <div class="time">{{ item.dateStr }}</div>
-          <div class="flex">
-            <div class="expend mr-4">收入：{{ item.incomeTotal?.toFixed(2) || 0 }}</div>
-            <div class="inconme">支出:{{ item.expenseTotal?.toFixed(2) || 0 }}</div>
+
+    <scroll-view class="flex-1 min-h-0 overflow-hidden" scroll-y>
+      <div v-for="(item, index) in ListData?.list" :key="index">
+        <div v-if="item.type === 'date'" class="px-6 py-2 flex justify-between items-center text-[11px] text-gray-400">
+          <span class="bg-[#F0EAD6] px-2 py-0.5 rounded-full">{{ item.dateStr }}</span>
+          <div class="flex gap-2">
+            <span>收 {{ item.incomeTotal?.toFixed(0) }}</span>
+            <span>支 {{ item.expenseTotal?.toFixed(0) }}</span>
           </div>
         </div>
+
         <wd-swipe-action v-else>
-          <div class="mx-2 mt-2 bg-white rounded-lg shadow-sm overflow-hidden">
-            <div class="flex items-center py-3 px-3">
-              <div class="Icon f-c-c w-80rpx mr-2 flex-shrink-0">
-                <IconDiv :name="getIcon(item.category.parent)" />
-              </div>
-              <div class="flex w-full items-center justify-between">
-                <div class="title text-[15px]">{{ item.category.name }}</div>
-                <div class="text-[12px] f-c-c color-[#D2691E]">{{ item.remark }}</div>
-                <div class="money font-medium text-[15px]" :style="{ color: item.type !== '支出' ? '#f54b2d' : '#007a8e' }">
+          <div class="mx-4 mb-3 bg-white rounded-2xl p-4 shadow-sm flex items-center transition-active active:scale-95">
+            <div class="Icon w-100rpx h-100rpx rounded-2xl f-c-c mr-3 bg-[#FFF9E5]">
+              <IconDiv :name="getIcon(item.category.parent)" size="24px" />
+            </div>
+
+            <div class="flex-1">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[15px] font-medium text-[#4A4A4A]">{{ item.category.name }}</span>
+                <span class="text-[17px] font-bold" :class="item.type === '支出' ? 'text-[#FF8C69]' : 'text-[#7FB069]'">
                   {{ item.type === '支出' ? '-' : '+' }}{{ item.money.toFixed(2) }}
-                </div>
+                </span>
               </div>
+              <div class="text-[12px] text-gray-400">{{ item.remark || '这是一笔神秘的支出~' }}</div>
             </div>
           </div>
+
           <template #right>
-            <view class="action flex h-full">
-              <view class="flex h-full items-center justify-center w-160rpx color-white" style="background: #e2231a" @click="handleAction(item)"
-                >删除</view
-              >
-            </view>
+            <div class="flex h-full py-1 pr-4">
+              <div class="bg-[#FF6B6B] rounded-2xl flex items-center justify-center w-120rpx text-white text-sm" @click="handleAction(item)">
+                删除
+              </div>
+            </div>
           </template>
         </wd-swipe-action>
       </div>
 
-      <div v-if="ListData?.list.length === 0" class="f-c-c text-gray-400 h-full flex-col">
-        <wd-icon name="list" size="40px"></wd-icon>
-        <p>暂无内容</p>
+      <div v-if="ListData?.list.length === 0" class="f-c-c text-gray-300 h-full flex-col pt-20">
+        <wd-icon name="dislike" size="60px"></wd-icon>
+        <p class="mt-2 text-sm">空空如也，快去记一笔吧~</p>
       </div>
-
-      <wd-fab v-model:active="showCreate" :disabled="disableOpen" :z-index="100" :draggable="true" type="primary" position="right-center"></wd-fab>
     </scroll-view>
 
-    <div class="h-160rpx flex-shrink-0" v-if="!showCreate">
-      <TabBar class="h-100rpx" v-if="TabBarShow" />
-    </div>
+    <wd-fab v-model:active="showCreate" :draggable="true" type="primary" class="cute-fab"></wd-fab>
+  </div>
 
-    <CreateFlow />
+  <div class="fixed-bottom flex-shrink-0" v-if="!showCreate && TabBarShow">
+    <TabBar />
   </div>
 </template>
+
 <script lang="ts" setup>
 import customTitle from '@/components/customTitle.vue'
 import IconDiv from '@/components/Icon.vue'
@@ -90,7 +94,7 @@ const { showCreate, activeCategory, disableOpen, activeStatus, activeTab } = sto
 import { onShow } from '@dcloudio/uni-app'
 import CreateFlow from './compoments/createFlow.vue'
 import TabBar from './compoments/tabbar.vue'
-import type { ListItemData } from '@/utils'
+import type { ListItemData, TransactionItem } from '@/utils'
 onShow(async () => {
   console.log('👊 onShow 触发')
 
@@ -98,18 +102,57 @@ onShow(async () => {
   safe.value = await getSafeBottom()
   topHeight.value = await getStatusBarHeight()
   selectDate.value = dayjs().valueOf()
-  console.log('👊 ~ selectDate.value:', selectDate.value)
-
-  listSend({
-    page: 1,
-    size: 9999,
-    group: currentGroup.value!._id,
-    time: selectDate.value,
-  })
+  console.log('👊 ~ guest:', guest.value)
+  if (!guest.value) {
+    listSend({
+      page: 1,
+      size: 9999,
+      group: currentGroup.value!._id,
+      time: selectDate.value,
+    })
+  } else {
+    console.log('👊 ~ guest: 游客模式，不请求数据')
+    ListData.value = {
+      list: [
+        { dateStr: '02月09日 Monday', expenseTotal: 1040, incomeTotal: 9800, type: 'date' },
+        {
+          group: '68bf89d34e3248ca5597f6c6',
+          category: { name: '食品酒水', parent: '食品酒水', _id: '63f89d34e3248ca5597f6c6' },
+          account: { name: '微信', _id: '63f89d34e3248ca5597f6c6' },
+          money: 5.7,
+          time: 1770642278469,
+          type: '支出',
+          _id: '1234567890',
+          remark: '买了个面包',
+        },
+        {
+          group: '68bf89d34e3248ca5597f6c6',
+          category: { name: '食品酒水', parent: '食品酒水', _id: '63f89d34e3248ca5597f6c6' },
+          account: { name: '微信', _id: '63f89d34e3248ca5597f6c6' },
+          money: 5.7,
+          time: 1770642278469,
+          type: '支出',
+          _id: '1234567890',
+          remark: '充了个话费',
+        },
+        {
+          group: '68bf89d34e3248ca5597f6c6',
+          category: { name: '食品酒水', parent: '食品酒水', _id: '63f89d34e3248ca5597f6c6' },
+          account: { name: '微信', _id: '63f89d34e3248ca5597f6c6' },
+          money: 5.7,
+          time: 1770642278469,
+          _id: '1234567890',
+          type: '收入',
+          remark: '打工挣的',
+        },
+      ],
+      monthExpenseTotal: 105.7,
+      monthIncomeTotal: 200,
+    }
+  }
 })
 
-const addFlow = ref(false)
-const { userInfos, currentGroup } = storeToRefs(useUserStore())
+const { userInfos, currentGroup, guest } = storeToRefs(useUserStore())
 const safe = ref({ bottom: 0, top: 0 })
 const TabBarShow = ref(true)
 const topHeight = ref(20)
@@ -174,7 +217,7 @@ onMounted(() => {
   console.log('👊 ~ onMounted ~ ListData: 请求数据')
 })
 
-const handleAction = (item: ListItemData) => {
+const handleAction = (item: TransactionItem) => {
   console.log('👊 ~ handleAction ~ item:', item)
   uni.showModal({
     title: '提示',
@@ -191,11 +234,31 @@ const handleAction = (item: ListItemData) => {
   })
 }
 </script>
+
 <style scoped lang="scss">
+// 移除原本生硬的 calendar 样式，改为文字触发
 :deep(.wd-calendar__field) {
-  height: 40rpx;
-  .wd-button {
-    height: 40rpx !important;
-  }
+  padding: 0 !important;
+  background-color: transparent !important;
+  &::after {
+    display: none !important;
+  } // 移除下划线
+}
+
+// 悬浮按钮颜色优化（马卡龙黄/橙）
+:deep(.wd-fab__trigger) {
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c69 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(255, 140, 105, 0.4) !important;
+}
+
+// 列表点击态
+.transition-active {
+  transition: transform 0.2s ease;
+}
+
+// 自定义标题增强
+.custom-title {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 </style>

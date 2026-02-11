@@ -25,19 +25,32 @@ export type Res = {
   result: any
 }
 
-export type ListItemData = {
+export type TransactionItem = {
+  _id: string
   group: string
+  category: {
+    _id: string
+    name: string
+    parent: string
+  }
+  account: {
+    _id: string
+    name: string
+  }
   money: number
-  remark: string
   time: number
-  type: string
-  account: { _id: string; name: string }
-  category: { _id: string; name: string; parent: string }
+  type: '支出' | '收入'
+  remark: string
+}
+
+// 日期分隔条目类型
+export type DateItem = {
+  type: 'date'
+  dateStr: string
   incomeTotal: number
   expenseTotal: number
-  dateStr: string
-  _id?: string
 }
+export type ListItemData = TransactionItem | DateItem
 
 export type BillList = {
   list: ListItemData[]

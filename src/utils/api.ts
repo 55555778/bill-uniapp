@@ -43,7 +43,7 @@ export const Api = {
     })
   },
 
-  wxLogin(data: { code: string; email: string }) {
+  wxLogin(data: { code: string }) {
     console.log('👊 ~ wxLogin ~ data:', data)
     return alovaInst.Get('/auth/wx-login', { params: data })
   },
